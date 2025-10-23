@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema completo de gestão para condomínios - ESIC">
+    <title>ESIC - Sistema de Gestão Condominial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard-moderno.css">
+    <link rel="stylesheet" href="css/melhorias-visuais.css">
+    <link rel="stylesheet" href="css/historico-armarios.css">
+    <link rel="stylesheet" href="css/botoes-historico.css">
+    <link rel="stylesheet" href="css/dashboard-super-interativo.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="login-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h1>ESIC</h1>
+                </div>
+                <p class="subtitle">Sistema de Gestão Condominial</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="login-email" required autocomplete="email" placeholder="seu@email.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Senha</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
+                            <button type="button" class="toggle-password" onclick="togglePassword('login-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+                
+                <button class="btn-secondary" onclick="showRegister()">
+                    <i class="fas fa-user-plus"></i>
+                    Criar Nova Conta
+                </button>
+
+                <div class="demo-accounts">
+                    <p class="demo-title">Contas de demonstração:</p>
+                    <div class="demo-buttons">
+                        <button class="btn-demo" onclick="fillDemoCredentials('morador')">
+                            <i class="fas fa-user"></i> Morador
+                        </button>
+                        <button class="btn-demo" onclick="fillDemoCredentials('sindico')">
+                            <i class="fas fa-user-tie"></i> Síndico
+                        </button>
+                        <button class="btn-demo" onclick="fillDemoCredentials('admin')">
+                            <i class="fas fa-crown"></i> Admin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Registro -->
+    <div id="register-screen" class="screen">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h1>ESIC</h1>
+                </div>
+                <p class="subtitle">Criar Nova Conta</p>
+                
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-nome">Nome Completo</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="reg-nome" required placeholder="João Silva">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="reg-email" required placeholder="joao@email.com">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-apartamento">Apartamento</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-home input-icon"></i>
+                                <input type="text" id="reg-apartamento" required placeholder="Ex: 101, 205">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-telefone">Telefone</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="reg-telefone" required placeholder="(11) 99999-9999">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password">Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="reg-password" required placeholder="••••••••">
+                                <button type="button" class="toggle-password" onclick="togglePassword('reg-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Confirmar Senha</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="reg-confirm-password" required placeholder="••••••••">
+                                <button type="button" class="toggle-password" onclick="togglePassword('reg-confirm-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Criar Conta
+                    </button>
+                </form>
+                
+                <button class="btn-secondary" onclick="showLogin()">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar ao Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Principal Melhorado -->
+    <div id="dashboard-screen" class="screen">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-small">
+                    <i class="fas fa-building"></i>
+                    <span>ESIC</span>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="user-name">Usuário</span>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" onclick="showDashboard()">
+                        <i class="fas fa-home"></i>
+                        <span>Página Inicial</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showReservas()">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Reservas</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showVagas()">
+                        <i class="fas fa-car"></i>
+                        <span>Vagas</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showArmarios()">
+                        <i class="fas fa-box"></i>
+                        <span>Armários</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showRelatorios()">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </nav>
+                
+                <!-- Clima Widget -->
+                <div class="sidebar-widget clima-widget">
+                    <div class="clima-header">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span>Clima Hoje</span>
+                    </div>
+                    <div class="clima-temp">28°C</div>
+                    <div class="clima-desc">Parcialmente Nublado</div>
+                    <div class="clima-details">
+                        <div class="clima-detail-item">
+                            <i class="fas fa-tint"></i>
+                            <span>65%</span>
+                        </div>
+                        <div class="clima-detail-item">
+                            <i class="fas fa-wind"></i>
+                            <span>12 km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Welcome Section com Hora -->
+                <div class="welcome-section-new">
+                    <div class="welcome-text">
+                        <h1>Olá, <span id="user-name-welcome">Usuário</span>! 👋</h1>
+                        <p id="welcome-message">Tenha um ótimo dia!</p>
+                    </div>
+                    <div class="welcome-time">
+                        <div class="time-display" id="current-time">00:00</div>
+                        <div class="date-display" id="current-date">Carregando...</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2 class="section-title">
+                        <i class="fas fa-bolt"></i> Ações Rápidas
+                    </h2>
+                    <div class="quick-actions-grid">
+                        <button class="quick-action-btn" onclick="showReservas()">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Nova Reserva</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="showArmarios()">
+                            <i class="fas fa-unlock"></i>
+                            <span>Abrir Armário</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="showVagas()">
+                            <i class="fas fa-car-side"></i>
+                            <span>Ver Vagas</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="showRelatorios()">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Dashboard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid Melhorado -->
+                <div class="stats-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i> Estatísticas em Tempo Real
+                    </h2>
+                    <div class="stats-grid-new">
+                        <div class="stat-card-new gradient-purple">
+                            <div class="stat-icon-new">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content-new">
+                                <div class="stat-number">45</div>
+                                <div class="stat-label">Moradores</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> +3 este mês
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-new gradient-blue">
+                            <div class="stat-icon-new">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-content-new">
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Reservas Ativas</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> +5 esta semana
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-new gradient-green">
+                            <div class="stat-icon-new">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="stat-content-new">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Vagas Livres</div>
+                                <div class="stat-change neutral">
+                                    <i class="fas fa-minus"></i> de 20 total
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-new gradient-orange">
+                            <div class="stat-icon-new">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div class="stat-content-new">
+                                <div class="stat-number">5</div>
+                                <div class="stat-label">Armários Livres</div>
+                                <div class="stat-change neutral">
+                                    <i class="fas fa-minus"></i> de 10 total
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-new gradient-pink">
+                            <div class="stat-icon-new">
+                                <i class="fas fa-swimming-pool"></i>
+                            </div>
+                            <div class="stat-content-new">
+                                <div class="stat-number">3</div>
+                                <div class="stat-label">Áreas Disponíveis</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-check"></i> Piscina aberta
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card-new gradient-teal">
+                            <div class="stat-icon-new">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="stat-content-new">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Avisos Ativos</div>
+                                <div class="stat-change negative">
+                                    <i class="fas fa-exclamation-circle"></i> 2 urgentes
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Avisos Importantes -->
+                    <div class="dash-card avisos-card">
+                        <div class="dash-card-header">
+                            <h3><i class="fas fa-bullhorn"></i> Avisos Importantes</h3>
+                            <button class="btn-card-action">Ver Todos</button>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="aviso-item-new urgente">
+                                <div class="aviso-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="aviso-content-new">
+                                    <h4>Manutenção Urgente - Elevador 2</h4>
+                                    <p>Elevador 2 fora de serviço até 25/10. Use elevador 1 ou escadas.</p>
+                                    <div class="aviso-meta">
+                                        <span class="aviso-time"><i class="fas fa-clock"></i> Há 1 hora</span>
+                                        <span class="aviso-badge urgente">URGENTE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="aviso-item-new importante">
+                                <div class="aviso-icon">
+                                    <i class="fas fa-wrench"></i>
+                                </div>
+                                <div class="aviso-content-new">
+                                    <h4>Manutenção da Piscina</h4>
+                                    <p>A piscina estará fechada para limpeza e manutenção nos dias 25 e 26/10.</p>
+                                    <div class="aviso-meta">
+                                        <span class="aviso-time"><i class="fas fa-clock"></i> Há 3 horas</span>
+                                        <span class="aviso-badge importante">IMPORTANTE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="aviso-item-new info">
+                                <div class="aviso-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="aviso-content-new">
+                                    <h4>Reunião de Condomínio</h4>
+                                    <p>Próxima reunião dia 30/10 às 19h no salão de festas. Presença importante!</p>
+                                    <div class="aviso-meta">
+                                        <span class="aviso-time"><i class="fas fa-clock"></i> Ontem</span>
+                                        <span class="aviso-badge info">INFO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Próximas Reservas -->
+                    <div class="dash-card reservas-card">
+                        <div class="dash-card-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Suas Próximas Reservas</h3>
+                            <button class="btn-card-action" onclick="showReservas()">+ Nova</button>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="reserva-item-new">
+                                <div class="reserva-date">
+                                    <div class="date-day">26</div>
+                                    <div class="date-month">OUT</div>
+                                </div>
+                                <div class="reserva-details">
+                                    <h4><i class="fas fa-birthday-cake"></i> Salão de Festas</h4>
+                                    <p>Sábado - Tarde (14h às 18h)</p>
+                                    <span class="reserva-status confirmada">Confirmada</span>
+                                </div>
+                            </div>
+
+                            <div class="reserva-item-new">
+                                <div class="reserva-date">
+                                    <div class="date-day">27</div>
+                                    <div class="date-month">OUT</div>
+                                </div>
+                                <div class="reserva-details">
+                                    <h4><i class="fas fa-fire"></i> Churrasqueira</h4>
+                                    <p>Domingo - Manhã (10h às 14h)</p>
+                                    <span class="reserva-status confirmada">Confirmada</span>
+                                </div>
+                            </div>
+
+                            <div class="reserva-item-new">
+                                <div class="reserva-date">
+                                    <div class="date-day">01</div>
+                                    <div class="date-month">NOV</div>
+                                </div>
+                                <div class="reserva-details">
+                                    <h4><i class="fas fa-futbol"></i> Quadra Esportiva</h4>
+                                    <p>Sexta - Noite (19h às 22h)</p>
+                                    <span class="reserva-status pendente">Pendente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Atividades Recentes -->
+                    <div class="dash-card atividades-card">
+                        <div class="dash-card-header">
+                            <h3><i class="fas fa-history"></i> Atividades Recentes</h3>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-icon success">
+                                        <i class="fas fa-box-open"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Armário 03 Aberto</h4>
+                                        <p>Você abriu o armário 03 via Face ID</p>
+                                        <span class="timeline-time">Há 2 horas</span>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-icon info">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Reserva Confirmada</h4>
+                                        <p>Salão de Festas para 26/10</p>
+                                        <span class="timeline-time">Há 5 horas</span>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-icon warning">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Vaga Ocupada</h4>
+                                        <p>Sua vaga 12 foi marcada como ocupada</p>
+                                        <span class="timeline-time">Ontem</span>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-icon success">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h4>Pagamento Confirmado</h4>
+                                        <p>Condomínio de Outubro pago com sucesso</p>
+                                        <span class="timeline-time">2 dias atrás</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendário de Eventos -->
+                    <div class="dash-card calendario-card">
+                        <div class="dash-card-header">
+                            <h3><i class="fas fa-calendar"></i> Calendário de Eventos</h3>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="mini-calendario">
+                                <div class="calendario-header">
+                                    <button class="btn-mes"><i class="fas fa-chevron-left"></i></button>
+                                    <span class="mes-ano">Outubro 2025</span>
+                                    <button class="btn-mes"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                                <div class="calendario-grid">
+                                    <div class="dia-semana">D</div>
+                                    <div class="dia-semana">S</div>
+                                    <div class="dia-semana">T</div>
+                                    <div class="dia-semana">Q</div>
+                                    <div class="dia-semana">Q</div>
+                                    <div class="dia-semana">S</div>
+                                    <div class="dia-semana">S</div>
+                                    
+                                    <div class="dia"></div>
+                                    <div class="dia"></div>
+                                    <div class="dia"></div>
+                                    <div class="dia">1</div>
+                                    <div class="dia">2</div>
+                                    <div class="dia">3</div>
+                                    <div class="dia">4</div>
+                                    <div class="dia">5</div>
+                                    <div class="dia">6</div>
+                                    <div class="dia">7</div>
+                                    <div class="dia">8</div>
+                                    <div class="dia">9</div>
+                                    <div class="dia">10</div>
+                                    <div class="dia">11</div>
+                                    <div class="dia">12</div>
+                                    <div class="dia">13</div>
+                                    <div class="dia">14</div>
+                                    <div class="dia">15</div>
+                                    <div class="dia">16</div>
+                                    <div class="dia">17</div>
+                                    <div class="dia">18</div>
+                                    <div class="dia">19</div>
+                                    <div class="dia">20</div>
+                                    <div class="dia">21</div>
+                                    <div class="dia hoje">22</div>
+                                    <div class="dia">23</div>
+                                    <div class="dia">24</div>
+                                    <div class="dia evento">25</div>
+                                    <div class="dia evento">26</div>
+                                    <div class="dia evento">27</div>
+                                    <div class="dia">28</div>
+                                    <div class="dia">29</div>
+                                    <div class="dia evento">30</div>
+                                    <div class="dia">31</div>
+                                </div>
+                            </div>
+                            <div class="eventos-lista">
+                                <div class="evento-item">
+                                    <span class="evento-dot"></span>
+                                    <span>25-26/10 - Manutenção Piscina</span>
+                                </div>
+                                <div class="evento-item">
+                                    <span class="evento-dot"></span>
+                                    <span>30/10 - Reunião Condomínio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Tela de Reservas -->
+    <div id="reservas-screen" class="screen">
+        <header class="main-header">
+            <div class="header-content">
+                <button class="btn-back" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Reservas de Áreas Comuns</h2>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="form-card">
+                <h3><i class="fas fa-plus-circle"></i> Nova Reserva</h3>
+                <form id="reserva-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reserva-area">Área</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-map-marker-alt input-icon"></i>
+                                <select id="reserva-area" required>
+                                    <option value="">Selecione uma área</option>
+                                    <option value="Salão de Festas">Salão de Festas</option>
+                                    <option value="Churrasqueira">Churrasqueira</option>
+                                    <option value="Piscina">Piscina</option>
+                                    <option value="Quadra">Quadra Esportiva</option>
+                                    <option value="Playground">Playground</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reserva-data">Data</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-calendar input-icon"></i>
+                                <input type="date" id="reserva-data" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reserva-periodo">Período</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-clock input-icon"></i>
+                                <select id="reserva-periodo" required>
+                                    <option value="">Selecione o período</option>
+                                    <option value="Manhã">Manhã (08:00 - 12:00)</option>
+                                    <option value="Tarde">Tarde (12:00 - 18:00)</option>
+                                    <option value="Noite">Noite (18:00 - 22:00)</option>
+                                    <option value="Dia todo">Dia todo (08:00 - 22:00)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reserva-observacoes">Observações (opcional)</label>
+                        <div class="input-wrapper">
+                            <textarea id="reserva-observacoes" placeholder="Informações adicionais sobre a reserva..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-check"></i>
+                        Confirmar Reserva
+                    </button>
+                </form>
+            </div>
+
+            <div class="reservas-list">
+                <h3><i class="fas fa-list"></i> Minhas Reservas</h3>
+                <div id="lista-reservas" class="list-container">
+                    <!-- Reservas serão inseridas aqui dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Vagas -->
+    <div id="vagas-screen" class="screen">
+        <header class="main-header">
+            <div class="header-content">
+                <button class="btn-back" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Vagas de Garagem</h2>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="vagas-legend">
+                <div class="legend-item">
+                    <span class="legend-badge livre"></span>
+                    <span>Livre</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge ocupada"></span>
+                    <span>Ocupada</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge visitante"></span>
+                    <span>Visitante</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge reservada"></span>
+                    <span>Reservada</span>
+                </div>
+            </div>
+
+            <div class="vagas-grid" id="vagas-grid">
+                <!-- Vagas serão inseridas dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Armários -->
+    <div id="armarios-screen" class="screen">
+        <header class="main-header">
+            <div class="header-content">
+                <button class="btn-back" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Armários Disponíveis</h2>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="armarios-info-banner">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong id="user-permission-banner">Morador</strong>
+                    <p id="permission-desc-banner">Você pode abrir apenas 1 armário por vez</p>
+                </div>
+            </div>
+
+            <div class="armarios-cards-grid" id="armarios-cards-grid">
+                <!-- Cards dos armários serão inseridos aqui -->
+            </div>
+            
+            <!-- Seção de Histórico do Armário -->
+            <div class="historico-section" id="historico-section" style="display: none; margin-top: 40px;">
+                
+                <!-- Título -->
+                <h2 id="historico-armario-titulo">Histórico do Armário</h2>
+                
+                <!-- Botões de Exportação -->
+                <div class="historico-acoes">
+                    <button class="btn-exportar btn-exportar-pdf" onclick="exportarHistorico(window.armarioAtualHistorico, 'pdf')">
+                        <span>📄</span> Exportar PDF
+                    </button>
+                    <button class="btn-exportar btn-exportar-excel" onclick="exportarHistorico(window.armarioAtualHistorico, 'excel')">
+                        <span>📊</span> Exportar Excel
+                    </button>
+                    <button class="btn-exportar" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white;" onclick="atualizarHistoricoAtual()">
+                        <span>🔄</span> Atualizar
+                    </button>
+                </div>
+                
+                <!-- Container do Histórico -->
+                <div id="historico-armario-container">
+                    <!-- Histórico será renderizado aqui via JavaScript -->
+                    <div class="loading-historico"></div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Acesso ao Armário -->
+    <div id="modal-acesso-armario" class="modal">
+        <div class="modal-content modal-acesso-content">
+            <span class="close-modal" onclick="fecharModalAcesso()">&times;</span>
+            <h2>
+                <i class="fas fa-box-open"></i>
+                <span id="modal-titulo-armario">Armário 01</span>
+            </h2>
+            
+            <div class="modal-metodos">
+                <h3>Escolha o método de acesso:</h3>
+                <div class="metodos-grid">
+                    <button class="metodo-btn" onclick="abrirMetodo('qrcode')">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QR Code</span>
+                    </button>
+                    <button class="metodo-btn" onclick="abrirMetodo('faceid')">
+                        <i class="fas fa-face-smile"></i>
+                        <span>Face ID</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seção QR Code -->
+            <div id="secao-qrcode" class="secao-metodo" style="display: none;">
+                <div class="tabs-metodo">
+                    <button class="tab-metodo active" onclick="mudarAbaQR('gerar')">
+                        <i class="fas fa-magic"></i> Gerar QR
+                    </button>
+                    <button class="tab-metodo" onclick="mudarAbaQR('ler')">
+                        <i class="fas fa-camera"></i> Ler QR
+                    </button>
+                </div>
+
+                <div id="qr-gerar" class="conteudo-aba">
+                    <p>Gere um QR Code para abrir este armário</p>
+                    <div class="qr-display" id="qr-display">
+                        <canvas id="qrCanvas"></canvas>
+                    </div>
+                    <button class="btn-primary" onclick="gerarQRCodeArmario()">
+                        <i class="fas fa-magic"></i> Gerar QR Code
+                    </button>
+                </div>
+
+                <div id="qr-ler" class="conteudo-aba" style="display: none;">
+                    <p>Aponte a câmera para o QR Code</p>
+                    <div class="camera-box" id="qr-reader"></div>
+                    <button class="btn-primary" onclick="iniciarLeituraQR()" id="btn-start-qr">
+                        <i class="fas fa-camera"></i> Iniciar Câmera
+                    </button>
+                    <button class="btn-secondary" onclick="pararLeituraQR()" style="display: none;" id="btn-stop-qr">
+                        <i class="fas fa-stop"></i> Parar Câmera
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seção Face ID -->
+            <div id="secao-faceid" class="secao-metodo" style="display: none;">
+                <div class="tabs-metodo">
+                    <button class="tab-metodo active" onclick="mudarAbaFace('cadastrar')">
+                        <i class="fas fa-user-plus"></i> Cadastrar
+                    </button>
+                    <button class="tab-metodo" onclick="mudarAbaFace('reconhecer')">
+                        <i class="fas fa-unlock"></i> Reconhecer
+                    </button>
+                </div>
+
+                <div id="face-cadastrar" class="conteudo-aba">
+                    <p>Cadastre seu rosto para este armário</p>
+                    <div class="face-status-msg" id="face-status-cadastro"></div>
+                    <div class="camera-box">
+                        <video id="face-video-register" autoplay muted></video>
+                        <canvas id="face-canvas-register" style="display: none;"></canvas>
+                        <div class="face-guide-overlay" id="face-guide-register">
+                            <div class="face-circle"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="iniciarCadastroFace()" id="btn-start-cadastro">
+                        <i class="fas fa-camera"></i> Iniciar Câmera
+                    </button>
+                    <button class="btn-success" onclick="capturarFace()" style="display: none;" id="btn-capturar-face">
+                        <i class="fas fa-check"></i> Capturar e Cadastrar
+                    </button>
+                </div>
+
+                <div id="face-reconhecer" class="conteudo-aba" style="display: none;">
+                    <p>Reconhecimento automático com Eduardo ou Leticya</p>
+                    <div class="face-status-msg" id="face-status-reconhecer"></div>
+                    <div class="camera-box">
+                        <video id="face-video-auth" autoplay muted></video>
+                        <canvas id="face-canvas-auth" style="display: none;"></canvas>
+                        <div class="face-guide-overlay" id="face-guide-auth">
+                            <div class="face-circle"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="iniciarReconhecimentoFace()" id="btn-start-reconhecer">
+                        <i class="fas fa-camera"></i> Iniciar Reconhecimento
+                    </button>
+                    <button class="btn-secondary" onclick="pararReconhecimentoFace()" style="display: none;" id="btn-stop-reconhecer">
+                        <i class="fas fa-stop"></i> Parar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="relatorios-screen" class="screen">
+        <header class="main-header">
+            <div class="header-content">
+                <button class="btn-back" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Dashboard e Estatísticas</h2>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="stats-overview">
+                <div class="stat-box">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-details">
+                        <h3>45</h3>
+                        <p>Total de Usuários</p>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="stat-details">
+                        <h3>12</h3>
+                        <p>Reservas Ativas</p>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-bullhorn"></i>
+                    <div class="stat-details">
+                        <h3>8</h3>
+                        <p>Avisos Publicados</p>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-car"></i>
+                    <div class="stat-details">
+                        <h3>3</h3>
+                        <p>Vagas Livres</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- QR Code Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    
+    <!-- TensorFlow.js + Face-API.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+    
+    <!-- Face-API Configuration -->
+    <script src="js/face-api-config.js"></script>
+    
+    <!-- API Client (conexão com SQL Server) -->
+    <script src="js/api-client.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/dashboard.js"></script>
+    <script src="js/armarios-cards.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- QR Code System - CORRIGIDO -->
+    <script src="js/qr-system-fixed.js"></script>
+    
+    <!-- Face Recognition System - CORRIGIDO -->
+    <script src="js/face-recognition-fixed.js"></script>
+    
+    <!-- Dashboard Moderno -->
+    <script src="js/dashboard-moderno.js"></script>
+    
+    <!-- Histórico de Armários -->
+    <script src="js/historico-armarios.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Dashboard Super Interativo -->
+    <script src="js/dashboard-super-interativo.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!-- DASHBOARD SUPER INTERATIVO V5.0 -->
+<div id="dashboard-content" class="dashboard-super" style="display: block;">
+    
+    <!-- Header do Dashboard com Boas-vindas -->
+    <div class="dashboard-welcome">
+        <div class="welcome-content">
+            <div class="welcome-text">
+                <h1>Bem-vindo de volta, <span id="welcome-user-name">Usuário</span>! 👋</h1>
+                <p id="welcome-message">Aqui está um resumo do seu condomínio hoje</p>
+            </div>
+            <div class="welcome-date">
+                <div class="date-card">
+                    <div class="date-day" id="current-day">23</div>
+                    <div class="date-info">
+                        <div class="date-month" id="current-month">Outubro</div>
+                        <div class="date-year" id="current-year">2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ações Rápidas Melhoradas -->
+    <div class="quick-actions-modern">
+        <h2 class="section-title-modern">
+            <i class="fas fa-bolt"></i> Ações Rápidas
+        </h2>
+        <div class="actions-grid-modern">
+            <button class="action-card-modern purple" onclick="showArmarios()">
+                <div class="action-icon-modern">📦</div>
+                <div class="action-info">
+                    <h3>Abrir Armário</h3>
+                    <p>Face ID ou QR Code</p>
+                </div>
+                <i class="fas fa-arrow-right action-arrow"></i>
+            </button>
+            
+            <button class="action-card-modern blue" onclick="showReservas()">
+                <div class="action-icon-modern">📅</div>
+                <div class="action-info">
+                    <h3>Nova Reserva</h3>
+                    <p>Salão, churrasqueira...</p>
+                </div>
+                <i class="fas fa-arrow-right action-arrow"></i>
+            </button>
+            
+            <button class="action-card-modern green" onclick="showVagas()">
+                <div class="action-icon-modern">🚗</div>
+                <div class="action-info">
+                    <h3>Ver Vagas</h3>
+                    <p>8 disponíveis agora</p>
+                </div>
+                <i class="fas fa-arrow-right action-arrow"></i>
+            </button>
+            
+            <button class="action-card-modern orange" onclick="showRelatorios()">
+                <div class="action-icon-modern">📊</div>
+                <div class="action-info">
+                    <h3>Dashboard</h3>
+                    <p>Ver estatísticas</p>
+                </div>
+                <i class="fas fa-arrow-right action-arrow"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Grid Principal -->
+    <div class="dashboard-grid-super">
+        
+        <!-- Coluna Esquerda -->
+        <div class="col-left">
+            
+            <!-- Cards de Estatísticas Animadas -->
+            <div class="stats-modern-section">
+                <h2 class="section-title-modern">
+                    <i class="fas fa-chart-line"></i> Visão Geral
+                </h2>
+                <div class="stats-grid-super">
+                    <div class="stat-card-super gradient-1">
+                        <div class="stat-header">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-trend up">+3%</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-number" data-target="45">0</div>
+                            <div class="stat-label">Moradores Ativos</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="mini-chart" id="chart-moradores"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card-super gradient-2">
+                        <div class="stat-header">
+                            <i class="fas fa-calendar-check"></i>
+                            <span class="stat-trend up">+8%</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-number" data-target="12">0</div>
+                            <div class="stat-label">Reservas Ativas</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="mini-chart" id="chart-reservas"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card-super gradient-3">
+                        <div class="stat-header">
+                            <i class="fas fa-car"></i>
+                            <span class="stat-trend neutral">40%</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-number" data-target="8">0</div>
+                            <div class="stat-label">Vagas Livres</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card-super gradient-4">
+                        <div class="stat-header">
+                            <i class="fas fa-box-open"></i>
+                            <span class="stat-trend neutral">50%</span>
+                        </div>
+                        <div class="stat-body">
+                            <div class="stat-number" data-target="5">0</div>
+                            <div class="stat-label">Armários Livres</div>
+                        </div>
+                        <div class="stat-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico de Uso de Armários -->
+            <div class="chart-card-super">
+                <div class="card-header-super">
+                    <h3><i class="fas fa-chart-pie"></i> Uso de Armários</h3>
+                    <div class="header-actions">
+                        <button class="btn-icon" onclick="atualizarGraficoArmarios()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body-super">
+                    <canvas id="chartArmarios" width="400" height="300"></canvas>
+                </div>
+            </div>
+            
+            <!-- Gráfico de Reservas por Área -->
+            <div class="chart-card-super">
+                <div class="card-header-super">
+                    <h3><i class="fas fa-chart-bar"></i> Reservas por Área</h3>
+                    <select class="select-period" onchange="atualizarGraficoReservas(this.value)">
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes" selected>Este Mês</option>
+                        <option value="ano">Este Ano</option>
+                    </select>
+                </div>
+                <div class="card-body-super">
+                    <canvas id="chartReservas" width="400" height="300"></canvas>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Coluna Direita -->
+        <div class="col-right">
+            
+            <!-- Atividades Recentes -->
+            <div class="activity-card-super">
+                <div class="card-header-super">
+                    <h3><i class="fas fa-history"></i> Atividades Recentes</h3>
+                    <button class="btn-text" onclick="atualizarAtividades()">Ver todas</button>
+                </div>
+                <div class="activity-list" id="activity-list">
+                    <!-- Carregado via JS -->
+                </div>
+            </div>
+            
+            <!-- Próximas Reservas -->
+            <div class="reservas-card-super">
+                <div class="card-header-super">
+                    <h3><i class="fas fa-calendar-alt"></i> Próximas Reservas</h3>
+                    <button class="btn-text" onclick="showReservas()">Nova</button>
+                </div>
+                <div class="reservas-list" id="reservas-list">
+                    <!-- Carregado via JS -->
+                </div>
+            </div>
+            
+            <!-- Avisos Importantes -->
+            <div class="avisos-card-super">
+                <div class="card-header-super">
+                    <h3><i class="fas fa-bullhorn"></i> Avisos Importantes</h3>
+                    <span class="badge-count">3 novos</span>
+                </div>
+                <div class="avisos-list" id="avisos-list">
+                    <!-- Carregado via JS -->
+                </div>
+            </div>
+            
+            <!-- Widget de Clima -->
+            <div class="clima-card-super">
+                <div class="clima-header">
+                    <div class="clima-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>São Paulo, SP</span>
+                    </div>
+                    <button class="btn-icon" onclick="atualizarClima()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="clima-body">
+                    <div class="clima-main">
+                        <div class="clima-icon-big">☀️</div>
+                        <div class="clima-temp-big">28°</div>
+                    </div>
+                    <div class="clima-desc">Ensolarado</div>
+                    <div class="clima-details-grid">
+                        <div class="clima-detail">
+                            <i class="fas fa-tint"></i>
+                            <span>65%</span>
+                            <small>Umidade</small>
+                        </div>
+                        <div class="clima-detail">
+                            <i class="fas fa-wind"></i>
+                            <span>12 km/h</span>
+                            <small>Vento</small>
+                        </div>
+                        <div class="clima-detail">
+                            <i class="fas fa-eye"></i>
+                            <span>10 km</span>
+                            <small>Visibilidade</small>
+                        </div>
+                        <div class="clima-detail">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <span>1013 hPa</span>
+                            <small>Pressão</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="clima-forecast">
+                    <div class="forecast-item">
+                        <div class="forecast-day">Qui</div>
+                        <div class="forecast-icon">⛅</div>
+                        <div class="forecast-temp">26°</div>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="forecast-day">Sex</div>
+                        <div class="forecast-icon">🌧️</div>
+                        <div class="forecast-temp">23°</div>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="forecast-day">Sáb</div>
+                        <div class="forecast-icon">⛅</div>
+                        <div class="forecast-temp">25°</div>
+                    </div>
+                    <div class="forecast-item">
+                        <div class="forecast-day">Dom</div>
+                        <div class="forecast-icon">☀️</div>
+                        <div class="forecast-temp">27°</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    <!-- Seção de Eventos e Calendário -->
+    <div class="eventos-section-super">
+        <h2 class="section-title-modern">
+            <i class="fas fa-calendar"></i> Próximos Eventos
+        </h2>
+        <div class="eventos-grid">
+            <div class="evento-card">
+                <div class="evento-date">
+                    <div class="evento-day">25</div>
+                    <div class="evento-month">OUT</div>
+                </div>
+                <div class="evento-info">
+                    <h4>Festa Junina</h4>
+                    <p><i class="fas fa-clock"></i> 18:00 - 23:00</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Salão de Festas</p>
+                </div>
+                <div class="evento-status disponivel">
+                    <i class="fas fa-check-circle"></i> Disponível
+                </div>
+            </div>
+            
+            <div class="evento-card">
+                <div class="evento-date">
+                    <div class="evento-day">30</div>
+                    <div class="evento-month">OUT</div>
+                </div>
+                <div class="evento-info">
+                    <h4>Reunião de Condomínio</h4>
+                    <p><i class="fas fa-clock"></i> 19:00 - 21:00</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Salão Principal</p>
+                </div>
+                <div class="evento-status obrigatorio">
+                    <i class="fas fa-exclamation-circle"></i> Obrigatório
+                </div>
+            </div>
+            
+            <div class="evento-card">
+                <div class="evento-date">
+                    <div class="evento-day">05</div>
+                    <div class="evento-month">NOV</div>
+                </div>
+                <div class="evento-info">
+                    <h4>Manutenção Preventiva</h4>
+                    <p><i class="fas fa-clock"></i> 08:00 - 17:00</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Todo o Prédio</p>
+                </div>
+                <div class="evento-status atencao">
+                    <i class="fas fa-tools"></i> Manutenção
+                </div>
+            </div>
+            
+            <div class="evento-card">
+                <div class="evento-date">
+                    <div class="evento-day">10</div>
+                    <div class="evento-month">NOV</div>
+                </div>
+                <div class="evento-info">
+                    <h4>Workshop de Reciclagem</h4>
+                    <p><i class="fas fa-clock"></i> 15:00 - 17:00</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Área de Lazer</p>
+                </div>
+                <div class="evento-status disponivel">
+                    <i class="fas fa-leaf"></i> Sustentabilidade
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Seção de Métricas Adicionais -->
+    <div class="metricas-section">
+        <div class="metrica-card">
+            <div class="metrica-icon green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="metrica-content">
+                <h4>98.5%</h4>
+                <p>Taxa de Satisfação</p>
+                <span class="metrica-change up">+2.3% vs mês anterior</span>
+            </div>
+        </div>
+        
+        <div class="metrica-card">
+            <div class="metrica-icon blue">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="metrica-content">
+                <h4>15 min</h4>
+                <p>Tempo Médio de Resposta</p>
+                <span class="metrica-change down">-5 min vs mês anterior</span>
+            </div>
+        </div>
+        
+        <div class="metrica-card">
+            <div class="metrica-icon purple">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="metrica-content">
+                <h4>4.8/5.0</h4>
+                <p>Avaliação Geral</p>
+                <span class="metrica-change up">+0.2 vs mês anterior</span>
+            </div>
+        </div>
+        
+        <div class="metrica-card">
+            <div class="metrica-icon orange">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="metrica-content">
+                <h4>142</h4>
+                <p>Ações Realizadas Hoje</p>
+                <span class="metrica-change neutral">Última atualização: agora</span>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Incluir Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<!-- Script do Dashboard Super Interativo -->
+<script src="js/dashboard-super-interativo.js"></script>

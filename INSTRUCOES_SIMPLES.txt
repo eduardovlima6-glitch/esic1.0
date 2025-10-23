@@ -1,0 +1,204 @@
+╔═══════════════════════════════════════════════════════════╗
+║   🚀 COMO USAR O SITE - INSTRUÇÕES SUPER SIMPLES         ║
+╚═══════════════════════════════════════════════════════════╝
+
+📌 PASSO 1: ABRIR O SITE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Windows:
+1. Clique duas vezes no arquivo: ABRIR_SITE.bat
+2. O navegador vai abrir automaticamente!
+3. Pronto! 🎉
+
+OU
+
+1. Clique com botão direito no arquivo: index.html
+2. Abrir com → Google Chrome (ou seu navegador)
+3. Pronto! 🎉
+
+
+📌 PASSO 2: FAZER LOGIN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Na tela de login, use um destes:
+
+👤 MORADOR (Eduardo):
+   Email: morador@esic.com
+   Senha: 123456
+
+👔 SÍNDICA (Leticya):
+   Email: sindico@esic.com
+   Senha: 123456
+
+👨‍💼 ADMIN:
+   Email: admin@esic.com
+   Senha: 123456
+
+
+📌 PASSO 3: USAR ARMÁRIOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. No menu lateral, clique em: Armários
+
+2. Você verá 10 armários:
+   🟢 VERDE = Livre (pode usar)
+   🔴 VERMELHO = Ocupado (alguém está usando)
+
+3. Clique em um armário VERDE
+
+4. Escolha como abrir:
+   
+   📱 QR CODE:
+   - Gerar QR: Cria um código para o armário
+   - Ler QR: Usa a câmera para ler o código
+   
+   🎭 FACE ID:
+   - Cadastrar: Registra seu rosto
+   - Reconhecer: Sistema reconhece automaticamente
+     (Funciona com Eduardo ou Leticya)
+
+5. Complete a autenticação
+
+6. ✅ Armário abre e fica OCUPADO!
+
+
+📌 PASSO 4: FACE ID (RECONHECIMENTO FACIAL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎭 COMO USAR:
+
+1. Clique em um armário livre
+2. Escolha: Face ID
+3. Clique na aba: Reconhecer
+4. Clique: Iniciar Reconhecimento
+5. O navegador vai pedir permissão para câmera
+6. Clique em: PERMITIR ✅
+7. Coloque seu rosto no círculo
+8. Aguarde 2-3 segundos
+9. Se o sistema reconhecer você como Eduardo ou Leticya:
+   ✅ Login automático + Armário abre!
+
+
+💡 DICAS PARA O FACE ID FUNCIONAR BEM:
+
+✅ Boa iluminação (luz na frente, não atrás)
+✅ Fique a 50cm da câmera
+✅ Centralize o rosto no círculo
+✅ Olhe diretamente para a câmera
+✅ Não use óculos escuros ou máscara
+✅ Aguarde 2-3 segundos sem mexer
+
+
+❌ SE A CÂMERA NÃO FUNCIONAR:
+
+1. Verifique se sua webcam está conectada
+2. Feche outros programas que usam câmera (Zoom, Teams, etc)
+3. Atualize seu navegador
+4. Tente outro navegador (Chrome é o melhor)
+5. Verifique permissões:
+   - Chrome: Clique no cadeado ao lado da URL
+   - Configurações → Câmera → Permitir
+
+
+📌 REGRAS DOS ARMÁRIOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👤 MORADOR (Eduardo):
+- Pode abrir APENAS 1 armário por vez
+- Se tentar abrir outro: ❌ "Você já tem um armário aberto"
+- Precisa retirar o item primeiro
+
+👔 SÍNDICA (Leticya):
+- Pode abrir QUANTOS armários quiser
+- Pode RETIRAR itens de qualquer armário
+- Tem permissão total
+
+
+📌 OUTRAS FUNCIONALIDADES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏠 DASHBOARD:
+- Veja estatísticas em tempo real
+- Próximas reservas
+- Avisos importantes
+- Atividades recentes
+- Calendário de eventos
+
+📅 RESERVAS:
+- Reserve áreas comuns
+- Salão de festas
+- Churrasqueira
+- Piscina
+- Quadra esportiva
+
+🚗 VAGAS:
+- Veja vagas disponíveis
+- 20 vagas no total
+- Cobertas e descobertas
+
+📊 RELATÓRIOS:
+- Veja uso dos armários
+- Histórico de reservas
+- Estatísticas
+
+
+📌 SOLUÇÃO DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ "Armários não aparecem"
+   → Recarregue a página (F5)
+   → Faça login novamente
+
+❓ "Face ID não funciona"
+   → Permita acesso à câmera
+   → Melhore a iluminação
+   → Use Google Chrome
+
+❓ "QR Code não lê"
+   → Permita acesso à câmera
+   → Aproxime ou afaste o código
+   → Use boa iluminação
+
+❓ "Não consigo abrir mais armários"
+   → Você é morador? Só pode 1 por vez!
+   → Retire o item do armário atual
+   → Ou faça login como síndica
+
+
+📌 ATALHOS DO TECLADO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+F5          = Recarregar página
+F12         = Abrir console (para desenvolvedores)
+Ctrl + +    = Aumentar zoom
+Ctrl + -    = Diminuir zoom
+Ctrl + 0    = Zoom padrão
+
+
+📌 INFORMAÇÕES TÉCNICAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Navegadores recomendados:
+✅ Google Chrome (melhor)
+✅ Microsoft Edge
+✅ Mozilla Firefox
+⚠️ Safari (pode ter problemas com câmera)
+
+Requisitos mínimos:
+- Windows 7 ou superior
+- Navegador moderno (2020+)
+- Webcam (para Face ID)
+- Resolução mínima: 1024x768
+
+
+📌 SUPORTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sistema desenvolvido para: ESIC
+Versão: 7.0 - Dashboard Edition + Face ID
+Data: Outubro 2025
+
+
+╔═══════════════════════════════════════════════════════════╗
+║                  🎉 APROVEITE O SISTEMA! 🎉              ║
+╚═══════════════════════════════════════════════════════════╝

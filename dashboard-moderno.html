@@ -1,0 +1,184 @@
+<!-- DASHBOARD MODERNO V3.0 -->
+<div id="dashboard-content" style="display: block;">
+    
+    <!-- Primeira Linha: Relógio + Estatísticas -->
+    <div class="dashboard-grid">
+        
+        <!-- Relógio Digital Moderno -->
+        <div class="clock-modern">
+            <div class="clock-time" id="clock-time">00:00:00</div>
+            <div class="clock-date" id="clock-date">-- de ----- de ----</div>
+            <div class="clock-day" id="clock-day">-------</div>
+        </div>
+        
+        <!-- Grid de Estatísticas -->
+        <div class="stats-grid">
+            
+            <div class="stat-card-modern">
+                <div class="stat-icon primary">
+                    👥
+                </div>
+                <div class="stat-number">42</div>
+                <div class="stat-label">Moradores Ativos</div>
+            </div>
+            
+            <div class="stat-card-modern">
+                <div class="stat-icon success">
+                    📅
+                </div>
+                <div class="stat-number">8</div>
+                <div class="stat-label">Reservas Ativas</div>
+            </div>
+            
+            <div class="stat-card-modern">
+                <div class="stat-icon warning">
+                    🚗
+                </div>
+                <div class="stat-number">12</div>
+                <div class="stat-label">Vagas Livres</div>
+            </div>
+            
+            <div class="stat-card-modern">
+                <div class="stat-icon info">
+                    📦
+                </div>
+                <div class="stat-number">7</div>
+                <div class="stat-label">Armários Livres</div>
+            </div>
+            
+            <div class="stat-card-modern">
+                <div class="stat-icon success">
+                    🏢
+                </div>
+                <div class="stat-number">4</div>
+                <div class="stat-label">Áreas Disponíveis</div>
+            </div>
+            
+            <div class="stat-card-modern">
+                <div class="stat-icon danger">
+                    📢
+                </div>
+                <div class="stat-number">5</div>
+                <div class="stat-label">Avisos Ativos</div>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    <!-- Segunda Linha: Gráficos e Listas -->
+    <div class="dashboard-grid">
+        
+        <!-- Gráfico de Armários -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">📦 Status dos Armários</h3>
+            </div>
+            <canvas id="chart-armarios" width="200" height="200"></canvas>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #10b981;"></div>
+                    <span>Livres</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ef4444;"></div>
+                    <span>Ocupados</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Próximas Reservas -->
+        <div class="reservas-card">
+            <div class="card-header">
+                <h3 class="card-title">📅 Próximas Reservas</h3>
+            </div>
+            <div id="proximas-reservas-list">
+                <!-- Carregado via JS -->
+            </div>
+        </div>
+        
+        <!-- Avisos Importantes -->
+        <div class="avisos-card">
+            <div class="card-header">
+                <h3 class="card-title">📢 Avisos Importantes</h3>
+            </div>
+            <div id="avisos-list">
+                <!-- Carregado via JS -->
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Terceira Linha: Atividades + Clima + Calendário -->
+    <div class="dashboard-grid">
+        
+        <!-- Atividades Recentes -->
+        <div class="atividades-card">
+            <div class="card-header">
+                <h3 class="card-title">⚡ Atividades Recentes</h3>
+            </div>
+            <div id="atividades-list">
+                <!-- Carregado via JS -->
+            </div>
+        </div>
+        
+        <!-- Widget de Clima -->
+        <div class="clima-card">
+            <div id="clima-widget">
+                <div class="clima-icon">☀️</div>
+                <div class="clima-temp">28°C</div>
+                <div class="clima-condicao">Ensolarado</div>
+                <div class="clima-details">
+                    <span>💧 65%</span>
+                    <span>🌬️ 12 km/h</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendário de Eventos -->
+        <div class="calendario-card">
+            <div class="card-header">
+                <h3 class="card-title">📆 Próximos Eventos</h3>
+            </div>
+            <div id="calendario-eventos">
+                <!-- Carregado via JS -->
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Ações Rápidas -->
+    <div class="dashboard-grid">
+        <div class="quick-actions">
+            
+            <button class="quick-action-btn" onclick="window.showSection('armarios')">
+                <span>📦</span>
+                <span>Gerenciar Armários</span>
+            </button>
+            
+            <button class="quick-action-btn" onclick="window.showSection('reservas')">
+                <span>📅</span>
+                <span>Fazer Reserva</span>
+            </button>
+            
+            <button class="quick-action-btn" onclick="window.showSection('vagas')">
+                <span>🚗</span>
+                <span>Ver Vagas</span>
+            </button>
+            
+            <button class="quick-action-btn" onclick="alert('Em breve!')">
+                <span>📊</span>
+                <span>Relatórios</span>
+            </button>
+            
+        </div>
+    </div>
+    
+</div>
+
+<style>
+/* Importa CSS moderno se não estiver */
+@import url('css/dashboard-moderno.css');
+</style>
+
+<script src="js/dashboard-moderno.js"></script>

@@ -1,0 +1,77 @@
+<!-- SEÇÃO DE HISTÓRICO DO ARMÁRIO -->
+<div class="historico-section" id="historico-section" style="display: none; margin-top: 40px;">
+    
+    <!-- Título -->
+    <h2 id="historico-armario-titulo">Histórico do Armário</h2>
+    
+    <!-- Botões de Exportação -->
+    <div class="historico-acoes">
+        <button class="btn-exportar btn-exportar-pdf" onclick="exportarHistorico(window.armarioAtualHistorico, 'pdf')">
+            <span>📄</span> Exportar PDF
+        </button>
+        <button class="btn-exportar btn-exportar-excel" onclick="exportarHistorico(window.armarioAtualHistorico, 'excel')">
+            <span>📊</span> Exportar Excel
+        </button>
+        <button class="btn-exportar" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white;" onclick="atualizarHistoricoAtual()">
+            <span>🔄</span> Atualizar
+        </button>
+    </div>
+    
+    <!-- Container do Histórico -->
+    <div id="historico-armario-container">
+        <!-- Histórico será renderizado aqui via JavaScript -->
+        <div class="loading-historico"></div>
+    </div>
+    
+</div>
+
+<!-- ESTILOS INLINE (caso o CSS externo não carregue) -->
+<style>
+.historico-section {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    margin-top: 40px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<!-- SCRIPTS -->
+<script>
+// Função para mostrar histórico de um armário específico
+function mostrarHistoricoArmario(numeroArmario) {
+    const section = document.getElementById('historico-section');
+    if (section) {
+        section.style.display = 'block';
+        window.armarioAtualHistorico = numeroArmario;
+        
+        // Scroll suave até o histórico
+        setTimeout(() => {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
+        
+        // Renderiza o histórico
+        if (typeof renderizarHistoricoArmario === 'function') {
+            renderizarHistoricoArmario(numeroArmario);
+        }
+    }
+}
+
+// Função para atualizar histórico atual
+function atualizarHistoricoAtual() {
+    if (window.armarioAtualHistorico) {
+        renderizarHistoricoArmario(window.armarioAtualHistorico);
+        mostrarNotificacao('Histórico atualizado! 🔄', 'success');
+    }
+}
+
+// Exporta funções globalmente
+window.mostrarHistoricoArmario = mostrarHistoricoArmario;
+window.atualizarHistoricoAtual = atualizarHistoricoAtual;
+</script>
